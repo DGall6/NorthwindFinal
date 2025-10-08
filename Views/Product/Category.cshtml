@@ -1,6 +1,8 @@
 @model IEnumerable<Category>
 
-<h2 class="mt-3"><i class="fas fa-list-ul"></i> Product Categories</h2>
+@* Changed to bootstrap icon instead of font awesome icon 
+because font awesome icon library is not imported in _Layout.cshtml *@
+<h2 class="mt-3"><i class="bi bi-list"></i> Product Categories</h2>
 <div class="list-group">
     @foreach (Category c in Model)
     {
