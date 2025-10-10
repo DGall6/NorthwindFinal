@@ -38,6 +38,10 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#"><i class="bi bi-people"></i> Customers</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Customer" asp-action="Register"><i class="bi bi-building-add"></i> Register New Customer</a></li>
+                        <li><a class="dropdown-item" asp-controller="Customer" asp-action="CustomerDetail"><i class="bi bi-people"></i> View Customer Details</a></li>
+                    </ul>
                 </li>
             </ul>
             <form class="d-flex" role="search">
