@@ -1,0 +1,35 @@
+@model Customer
+
+<h2 class="p-2">Add Customer</h2>
+
+<form method="post" asp-action="AddCustomer">
+    <div asp-validation-summary="All"></div>
+    <label class="ps-2 pb-2" asp-for="@Model.CompanyName">Enter Company Name</label>
+    <input asp-for="@Model.CompanyName" placeholder="Company Name" /><br />
+
+    <label class="p-2" asp-for="@Model.Address">Enter Customer Address</label>
+    <input asp-for="@Model.Address" placeholder="Company Address" /><br />
+
+    <label class="p-2" asp-for="@Model.City">Enter Customer City</label>
+    <input asp-for="@Model.City" placeholder="Company City" /><br />
+
+    <label class="p-2" asp-for="@Model.Region">Enter Customer Region</label>
+    <input asp-for="@Model.Region" placeholder="Company Region" /><br />
+
+    <label class="p-2" asp-for="@Model.PostalCode">Enter Customer Postal Code</label>
+    <input asp-for="@Model.PostalCode" placeholder="Company Postal Code" /><br />
+
+    <label class="p-2" asp-for="@Model.Country">Enter Customer Country</label>
+    <input asp-for="@Model.Country" placeholder="Company Country" /><br />
+
+    <label class="p-2" asp-for="@Model.Phone">Enter Customer Phone (+x xxx-xxx-xxxx)</label>
+    <input asp-for="@Model.Phone" placeholder="+1 111-111-1111" /><br />
+
+    <label class="p-2" asp-for="@Model.Fax">Enter Customer Fax</label>
+    <input asp-for="@Model.Fax" placeholder="Company Fax" /><br />
+    
+    <button class="m-2" type="submit">Add Customer</button>
+</form>
+
+<hr />
+<a asp-controller="Customer" asp-action="CustomerDetail">View customers</a>

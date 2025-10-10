@@ -1,3 +1,4 @@
+using System.Reflection.Metadata.Ecma335;
 using Microsoft.EntityFrameworkCore;
 
 public class DataContext : DbContext
@@ -11,6 +12,11 @@ public class DataContext : DbContext
   public void AddCustomer(Customer customer)
   {
     this.Add(customer);
+    this.SaveChanges();
+  }
+  public void DeleteCustomer(Customer customer)
+  {
+    this.Remove(customer);
     this.SaveChanges();
   }
 }

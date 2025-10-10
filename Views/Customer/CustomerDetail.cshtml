@@ -1,0 +1,24 @@
+@model CustomerViewModel
+
+@if (Model.Customers.Count() == 0)
+{
+    <p class="pt-4">There are no customers</p>
+    <a asp-controller="Customer" asp-action="Register">Register a customer</a>
+}
+else
+{
+    @foreach (Customer customer in Model.Customers)
+    {
+        <h4 class="pt-4">@customer.CompanyName</h4>
+        <ul>
+            <li>Address: @(customer.Address != null ? customer.Address : "Not Specified")</li>
+            <li>City: @(customer.City != null ? customer.City : "Not Specified")</li>
+            <li>Region: @(customer.Region != null ? customer.Region : "Not Specified")</li>
+            <li>Postal Code: @(customer.PostalCode != null ? customer.PostalCode : "Not Specified")</li>
+            <li>Country: @(customer.Country != null ? customer.Country : "Not Specified")</li>
+            <li>Phone: @(customer.Phone != null ? customer.Phone : "Not Specified")</li>
+            <li>Fax: @(customer.Fax != null ? customer.Fax : "Not Specified")</li>
+        </ul>
+        <a asp-controller="Customer" asp-action="DeleteCustomer" asp-route-id="@customer.CustomerId">Delete</a>
+    }
+}
