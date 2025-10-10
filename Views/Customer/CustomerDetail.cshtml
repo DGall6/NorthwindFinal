@@ -2,14 +2,14 @@
 
 @if (Model.Customers.Count() == 0)
 {
-    <p class="pt-4">There are no customers</p>
-    <a asp-controller="Customer" asp-action="Register">Register a customer</a>
+    <p class="pt-4 p-2">There are no customers</p>
 }
 else
 {
     @foreach (Customer customer in Model.Customers)
     {
-        <h4 class="pt-4">@customer.CompanyName</h4>
+        <h4 class="ps-3 pt-4">@customer.CompanyName <a asp-controller="Customer" asp-action="DeleteCustomer" asp-route-id="@customer.CustomerId"><i class="bi bi-trash"></i></a></h4>
+        
         <ul>
             <li>Address: @(customer.Address != null ? customer.Address : "Not Specified")</li>
             <li>City: @(customer.City != null ? customer.City : "Not Specified")</li>
@@ -19,6 +19,8 @@ else
             <li>Phone: @(customer.Phone != null ? customer.Phone : "Not Specified")</li>
             <li>Fax: @(customer.Fax != null ? customer.Fax : "Not Specified")</li>
         </ul>
-        <a asp-controller="Customer" asp-action="DeleteCustomer" asp-route-id="@customer.CustomerId">Delete</a>
     }
 }
+<div class="p-2 pt-2">
+    <a class="btn btn-primary" asp-controller="Customer" asp-action="Register">Register a new customer</a>
+</div>
